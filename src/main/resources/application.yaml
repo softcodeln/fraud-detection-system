@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: fraud-detection-system
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: com.lucky.frauddetectionsystem.serde.TransactionSerializer
+    streams:
+      application-id: fraud-detection-streams
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: com.lucky.frauddetectionsystem.serde.TransactionSerde
+
+app:
+  kafka:
+    input-topic: transactions
+    fraud-topic: fraud-transactions
